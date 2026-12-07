@@ -2,20 +2,18 @@
 
 namespace App\Models;
 
-use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Tymon\JWTAuth\Contracts\JWTSubject;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
 use App\Models\Estatus;
-use App\Models\logs_Actividad;
-
 
 class Perfiles extends Model implements JWTSubject
 {
     //
-    use Notifiable, HasFactory;
+    use Notifiable;
     protected $table = 'perfiles';
     protected $primaryKey = 'id';
     protected $fillable = [
@@ -35,15 +33,12 @@ class Perfiles extends Model implements JWTSubject
      */
 
     public function creacion_perfil(array $data)
-    {   
+    {
         try {
-
-            DB::beginTransaction();
-
             $nuevoPerfil = self::create([
                 'nombres' => $data['nombres'],
                 'apellidos' => $data['apellidos'],
-                'titular' => $data['titular'],
+                'titular' => $data['titular'],  // Desarrollador Backend, Desarrollador Fronend, Desarrollador FullStack
                 'ubicacion' => $data['ubicacion'] ?? null,
                 'telefono' => $data['telefono'] ?? null,
                 'url_foto' => $data['url_foto'] ?? null,
@@ -51,22 +46,6 @@ class Perfiles extends Model implements JWTSubject
                 'url_curriculum' => $data['url_curriculum'] ?? null,
                 'correo' => $data['correo'],
             ]);
-
-            $log_exitoso = logs_Actividad::crear_log([
-                'nivel' => 'info',
-                'accion' => 'perfil.creado',
-                'descripcion' => 'Se ha creado un nuevo perfil con ID: ' . $nuevoPerfil->id,
-                'entidad_tipo' => self::class,
-                'entidad_id' => $nuevoPerfil->id,
-                'metodo_http' => 'POST',
-                'ruta_url' => null,
-                'codigo_estado' => 201,
-                'direccion_ip' => server('REMOTE_ADDR') ?? null,
-                'agente_usuario' => server('HTTP_USER_AGENT') ?? null,
-                'metadatos' => json_encode(['perfil_id' => $nuevoPerfil->id]),
-            ]);
-
-            DB::commit();
 
             return $nuevoPerfil;
 
