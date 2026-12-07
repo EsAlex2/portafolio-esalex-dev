@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('cargo', 100);
             $table->string('empresa_o_cliente', 100);
             $table->text('descripcion');
-            $table->jsonb('text[]', 'logros')->nullable(); // Array nativo de PostgreSQL
+            $table->jsonb('logros')->nullable(); // Array nativo de PostgreSQL
             $table->date('fecha_inicio');
             $table->date('fecha_fin')->nullable();
             $table->boolean('es_actual')->default(false);
