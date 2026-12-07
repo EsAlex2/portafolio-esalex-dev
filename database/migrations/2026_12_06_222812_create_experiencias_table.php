@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('experiencias', function (Blueprint $table) {
+            $table->id();
+            $table->string('cargo', 100);
+            $table->string('empresa_o_cliente', 100);
+            $table->text('descripcion');
+            $table->jsonb('text[]', 'logros')->nullable(); // Array nativo de PostgreSQL
+            $table->date('fecha_inicio');
+            $table->date('fecha_fin')->nullable();
+            $table->boolean('es_actual')->default(false);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('experiencias');
+    }
+};
