@@ -57,7 +57,7 @@ trait ApiResponse
 
     protected function error_response(string $message, int $statusCode)
     {
-        return $this->error_client($message, $statusCode);
+        return $this->errors($message, $statusCode);
     }
 
     protected function successResponse(mixed $data, int $statusCode, string $message = '')

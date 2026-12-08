@@ -13,8 +13,11 @@ return new class extends Migration
     {
         Schema::create('perfiles', function (Blueprint $table) {
             $table->id();
-            $table->string('nombres');
-            $table->string('apellidos');
+            $table->foreignId('tipo_documento_id')->constrained('tipo_documentos')->onDelete('cascade');
+            $table->string('numero_documento', 15)->unique();
+            $table->string('nombres', 150)->nullable();
+            $table->string('apellidos', 150)->nullable();
+            $table->string('razon_social', 255)->nullable();
             $table->string('titular', 150); 
             $table->string('ubicacion', 100)->nullable();
             $table->string('telefono', 20)->nullable();

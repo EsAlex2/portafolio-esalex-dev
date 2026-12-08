@@ -17,6 +17,8 @@ class Perfiles extends Model implements JWTSubject
     protected $table = 'perfiles';
     protected $primaryKey = 'id';
     protected $fillable = [
+        'tipo_documento_id',
+        'numero_documento',
         'nombres',
         'apellidos',
         'titular',
@@ -28,6 +30,17 @@ class Perfiles extends Model implements JWTSubject
         'correo',
     ];
 
+    public function tipo_documento() 
+    {
+        return $this->belongsTo(tipo_documento::class, 'tipo_documento_id', 'id');
+    }
+
+
+    public function obtener_perfil_por_cedula(string $numero_documento)
+    {
+        return self::where('numero_documento', $numero_documento)->first();
+    }
+
     /**
      * Create a new perfil instance.
      */
@@ -35,7 +48,10 @@ class Perfiles extends Model implements JWTSubject
     public function creacion_perfil(array $data)
     {
         try {
+
             $nuevoPerfil = self::create([
+                'tipo_documento_id' => $data['tipo_documento_id'],
+                'numero_documento' => $data['numero_documento'],
                 'nombres' => $data['nombres'],
                 'apellidos' => $data['apellidos'],
                 'titular' => $data['titular'],  // Desarrollador Backend, Desarrollador Fronend, Desarrollador FullStack
