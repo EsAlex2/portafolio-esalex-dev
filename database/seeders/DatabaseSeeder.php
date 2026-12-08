@@ -2,7 +2,10 @@
 
 namespace Database\Seeders;
 
+use App\Models\Estatus;
+use App\Models\Modulos;
 use App\Models\User;
+use App\Models\tipo_documento;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -15,11 +18,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            tipo_documento_seeder::class,
+            modulos_seeder::class,
+            estatus_seeder::class,
         ]);
     }
 }

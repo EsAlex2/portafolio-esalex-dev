@@ -8,7 +8,7 @@ use Illuminate\Notifications\Notifiable;
 class Modulos extends Model
 {
     //
-    use Notifiable, HasFactory;
+    use Notifiable;
 
     protected $table = 'modulos';
     protected $primaryKey = 'id';

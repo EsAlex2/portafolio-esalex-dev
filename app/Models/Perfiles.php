@@ -30,13 +30,13 @@ class Perfiles extends Model implements JWTSubject
         'correo',
     ];
 
-    public function tipo_documento() 
+    public function tipo_documento()
     {
         return $this->belongsTo(tipo_documento::class, 'tipo_documento_id', 'id');
     }
 
 
-    public function obtener_perfil_por_cedula(string $numero_documento)
+    public static function obtener_perfil_por_cedula(string $numero_documento)
     {
         return self::where('numero_documento', $numero_documento)->first();
     }
@@ -45,7 +45,7 @@ class Perfiles extends Model implements JWTSubject
      * Create a new perfil instance.
      */
 
-    public function creacion_perfil(array $data)
+    public static function creacion_perfil(array $data)
     {
         try {
 

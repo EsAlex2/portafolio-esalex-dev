@@ -41,7 +41,7 @@ class create_resourse extends FormRequest
         return [
             'perfil.required' => 'Los campos para el perfil del portafolio son obligatorios',
             'perfil.array' => 'Los datos para el perfil del portafolio, deben ser un arreglo de datos',
-            'perfil.tipo_documentacion' => 'El campo tipo de documento es obligatorio para la creacion del perfil',
+            'perfil.tipo_documento' => 'El campo tipo de documento es obligatorio para la creacion del perfil',
             'perfil.numero_documento' => 'El numero de documento es obligatorio para la creacion del perfil',
             'perfil.nombres.required' => 'Los nombres del perfil son obligatorios para la creacion del perfil',
             'perfil.apellidos.required' => 'Los apellidos del perfil son obligatorios para la creacion del perfil',

@@ -5,12 +5,13 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Notifiable;
 
+
 class Estatus extends Model
 {
     //
-    use Notifiable, HasFactory;
+    use Notifiable;
 
-    protected $table = 'estatus';
+    protected $table = 'public.estatus';
     protected $primaryKey = 'id';
     protected $fillable = [
         'nombre',

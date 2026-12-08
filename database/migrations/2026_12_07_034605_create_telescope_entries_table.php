@@ -21,7 +21,7 @@ return new class extends Migration
     {
         $schema = Schema::connection($this->getConnection());
 
-        $schema->create('telescope_portafolio', function (Blueprint $table) {
+        $schema->create('telescope_entries', function (Blueprint $table) {
             $table->bigIncrements('sequence');
             $table->uuid('uuid');
             $table->uuid('batch_id');
@@ -47,7 +47,7 @@ return new class extends Migration
 
             $table->foreign('entry_uuid')
                 ->references('uuid')
-                ->on('telescope_portafolio')
+                ->on('telescope_entries')
                 ->cascadeOnDelete();
         });
 

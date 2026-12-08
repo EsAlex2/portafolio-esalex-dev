@@ -10,7 +10,7 @@ trait ApiResponse
 
     public function success(mixed $data, int $statusCode, string $message = ''): JsonResponse
     {
-        $response = [ 
+        $response = [
             'status' => $statusCode,
             'content' => $data,
         ];
@@ -22,14 +22,14 @@ trait ApiResponse
         return Response::json($response, $statusCode);
     }
 
-    public function error_server(string $message, int $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR): JsonResponse
+    public function error_server(string $message, int $statusCode = 500): JsonResponse
     {
         $response = [
             'status' => $statusCode,
             'message' => $message,
         ];
 
-        if($statusCode === Response::HTTP_INTERNAL_SERVER_ERROR) {
+        if($statusCode == 500) {
             $response['message'] = $message;
         }
 
@@ -65,7 +65,7 @@ trait ApiResponse
         return $this->success($data, $statusCode, $message);
     }
 
-    protected function error_internal_response(string $message, int $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR)
+    protected function error_internal_response(string $message, int $statusCode = 500)
     {
         return $this->error_server($message, $statusCode);
     }
