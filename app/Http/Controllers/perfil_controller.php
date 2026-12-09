@@ -115,6 +115,8 @@ class perfil_controller extends Controller
                 return $this->error_response('No se encontro un perfil asociado a este numero de cedula!', 404);
             }
 
+
+
         } catch (QueryException $e) {
 
         }
