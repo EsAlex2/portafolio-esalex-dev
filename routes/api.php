@@ -8,5 +8,6 @@ use App\Http\Controllers\perfil_controller;
 
     Route::prefix('perfil')->group(function () {
         Route::post('createPerfil', [perfil_controller::class, 'crear_perfil']);
+        Route::post('getPerfil', [perfil_controller::class, 'obtener_perfil']);
     });
 // });

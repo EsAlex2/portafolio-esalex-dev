@@ -41,9 +41,41 @@ class Perfiles extends Model implements JWTSubject
         return self::where('numero_documento', $numero_documento)->first();
     }
 
-    /**
-     * Create a new perfil instance.
-     */
+    public static function obtener_perfil_tipo_doc(string $tipo_doc, string $numero_doc)
+    {
+        return self::query()
+            ->from('public.perfiles as p')
+            ->select([
+                'td.valor as tipo_documento',
+                'p.numero_documento',
+                DB::raw("p.nombres || '  ' || p.apellidos as nombre_completo"),
+                'p.titular',
+                'e.nombre as estatus',
+            ])
+            ->join('public.tipo_documentos as td', 'td.id', '=', 'p.tipo_documento_id')
+            ->join('public.estatus as e', 'e.id', '=', 'p.estatus_id')
+            ->where('td.id', $tipo_doc)
+            ->where('p.numero_documento', $numero_doc)
+            ->first();
+    }
+
+    public static function actualizar_perfil(string $numero_documento, array $data){
+
+        try {
+            return DB::table('public.perfiles')
+                ->('numero_documento', $numero_documento)
+                ->([]);
+        } catch (\Exception $e) {
+
+            Log::error('Error al actualizar el perfil: ' . $e->getMessage());
+            throw new \Exception('Error al actualizar el perfil.');
+
+        } catch (QueryException $qe) {
+
+            Log::error('Error de consulta al actualizar el perfil: ' . $qe->getMessage());
+            throw new \Exception('Error de base de datos al actualizar el perfil.');
+        }
+    }
 
     public static function creacion_perfil(array $data)
     {
@@ -76,10 +108,6 @@ class Perfiles extends Model implements JWTSubject
             throw new \Exception('Error de base de datos al crear el perfil.');
         }
     }
-
-    /**
-     * Get the estatus associated with the perfil.
-     */
 
     public function estatus()
     {
